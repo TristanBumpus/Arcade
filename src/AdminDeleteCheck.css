@@ -1,0 +1,18 @@
+.AdminDeleteCheck {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+
+    .bouton {
+        background-color: var(--clr-fond-carte);
+        color: var(--clr-texte-principal);
+        border: 1px solid var(--clr-bordure);
+    }
+    .bouton:first-child {
+        background-color: red;
+        color: var(--clr-texte-inverse);
+        border: none;
+    }
+}

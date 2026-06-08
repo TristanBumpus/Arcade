@@ -1,0 +1,29 @@
+.AdminGamePage {
+    form {
+        display: grid;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 20px;
+
+        input, textarea {
+            padding: 0.5rem;
+            border: 1px solid var(--clr-bordure);
+            border-radius: 5px;
+            background-color: var(--clr-fond-surface);
+            color: var(--clr-texte-principal);
+        }
+
+        label {
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        input[type="submit"] {
+            margin-top: 1.5rem;
+            background-color: var(--clr-fond-accent);
+            color: var(--clr-texte-inverse);
+            cursor: pointer;
+        }
+    }
+}

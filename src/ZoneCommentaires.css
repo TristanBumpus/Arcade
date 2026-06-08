@@ -1,0 +1,50 @@
+/* ===============================
+   Composant: ZoneCommentaires
+   =============================== */
+.ZoneCommentaires {
+  border: 1px solid var(--clr-bordure);
+  border-radius: 4px;
+  background: rgba(13, 20, 34, 0.95);
+  padding: 0.9rem;
+
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.07em;
+    font-size: 1.8rem;
+  }
+
+  .formulaire {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  textarea {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #334e7a;
+    background: #10192b;
+    color: var(--clr-texte-principal);
+    padding: 0.7rem;
+    resize: vertical;
+  }
+
+  .formulaire button {
+    justify-self: start;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 0.85rem;
+    background: linear-gradient(110deg, var(--clr-fond-accent), #ff9760);
+    color: #0f1827;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .liste-commentaires {
+    margin-top: 0.8rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+}

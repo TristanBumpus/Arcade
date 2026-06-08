@@ -1,0 +1,5 @@
+.GalerieJeux {
+  width: min(1200px, 92vw);
+  margin: 1rem auto 15rem;
+  flex: 1;
+}

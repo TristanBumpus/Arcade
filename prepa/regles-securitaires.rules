@@ -1,0 +1,116 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Fonctions globales
+    function estConnecte() {
+      return request.auth != null;
+    }
+    
+    // /////////////////////////////////////////////////////////////////
+    // DÉBUT - Règles pour le projet de classe
+    // /////////////////////////////////////////////////////////////////
+
+    // Projet de classe ArcadeTIM
+    // Règles pour la collection "jeux" 
+    match /arcadetim-jeux/{document=**} {
+    	allow read;
+      allow update: if request.auth != null
+      
+      // A faire : apparier les commentaires et permettre aussi create/delete
+    }
+    
+    // Règles pour la collection "util"
+    match /arcadetim-util/{document=**} {
+    	allow create: if request.auth != null
+
+      match /{idUtil} {
+        allow read, update: if request.auth != null && request.auth.uid == idUtil
+      }
+    }
+
+    // /////////////////////////////////////////////////////////////////
+    // FIN - Règles pour le projet de classe
+    // /////////////////////////////////////////////////////////////////
+    
+
+    // /////////////////////////////////////////////////////////////////
+    // DÉBUT - Règles pour le TP 2
+    // /////////////////////////////////////////////////////////////////
+     
+    // Fonctions utiles
+    function estAdmin() {
+      return estConnecte()
+        && exists(/databases/$(database)/documents/tp2-arcadetim-util/$(request.auth.uid))
+        && get(/databases/$(database)/documents/tp2-arcadetim-util/$(request.auth.uid)).data.estAdmin == true;
+    }
+
+    function votesDe(data) {
+      return data.votesParUtilisateur is map ? data.votesParUtilisateur : {};
+    }
+
+    function updateUniquementPlebiscites() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plebiscites']);
+    }
+    
+    
+    // Règles pour la collection des jeux
+    match /tp2-arcadetim-jeux/{jeuId} {
+      allow read: if true;
+
+      // ===== Bloc admin TP2 =====
+      // Un admin peut créer, modifier et supprimer un jeu.
+      // Pendant une modification, les données sociales doivent rester intactes.
+      allow create, delete: if estAdmin();
+      allow update: if (
+          estAdmin()
+          && request.resource.data.plebiscites == resource.data.plebiscites
+        )
+        || (
+          estConnecte()
+          && updateUniquementPlebiscites()
+        );
+
+      // Sous-collection des commentaires d'un jeu
+      match /commentaires/{commentaireId} {
+        allow read: if true;
+
+        // Seul un utilisateur connecté peut créer son propre commentaire.
+        allow create: if estConnecte()
+          && request.resource.data.auteurId == request.auth.uid
+          && request.resource.data.auteur is string
+          && request.resource.data.texte is string
+          && request.resource.data.texte.size() > 0
+          && request.resource.data.votesParUtilisateur is map;
+
+        // Seul l'auteur du commentaire peut le supprimer.
+        // Un admin peut aussi supprimer (utile lors d'une suppression complète d'un jeu).
+        allow delete: if (estConnecte() && resource.data.auteurId == request.auth.uid) || estAdmin();
+
+        // Mise a jour reservee au vote du user connecte, sans modifier le reste.
+        allow update: if estConnecte()
+          && request.resource.data.auteurId == resource.data.auteurId
+          && request.resource.data.auteur == resource.data.auteur
+          && request.resource.data.texte == resource.data.texte
+          && request.resource.data.date == resource.data.date
+          && votesDe(request.resource.data).diff(votesDe(resource.data))
+              .affectedKeys().hasOnly([request.auth.uid])
+          && (
+              votesDe(request.resource.data)[request.auth.uid] == null
+              || votesDe(request.resource.data)[request.auth.uid] == 1
+              || votesDe(request.resource.data)[request.auth.uid] == 0
+              || votesDe(request.resource.data)[request.auth.uid] == -1
+          );
+      }
+    }
+
+    // Règles pour la collection "arcadetim-util"
+    match /tp2-arcadetim-util/{idUtil} {
+      allow create, read, update: if estConnecte() && request.auth.uid == idUtil;
+    }
+    
+    // /////////////////////////////////////////////////////////////////
+    // FIN - Règles pour le TP 2
+    // /////////////////////////////////////////////////////////////////
+  }
+}

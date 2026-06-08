@@ -1,0 +1,78 @@
+.ControleLikeJeu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  span {
+    font-size: 0.85rem;
+    color: var(--clr-texte-secondaire);
+  }
+
+  .btn-like {
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+}
+
+.ControleLikeJeu.est-detail {
+  margin-top: 1rem;
+  gap: 0.6rem;
+
+  .btn-like {
+    border: none;
+    padding: 0.55rem 0.9rem;
+    background: #223350;
+    color: var(--clr-texte-principal);
+    font-weight: 700;
+  }
+
+  .btn-like.est-aime {
+    background: #2d4666;
+    color: #f3d6dc;
+    box-shadow: inset 0 0 0 1px rgba(243, 214, 220, 0.18);
+  }
+
+  span {
+    font-size: 0.86rem;
+  }
+}
+
+.ControleLikeJeu.est-carte {
+  margin: 0.2rem;
+  border-radius: 5px;
+  border: 1px solid #3a4f77;
+  background: #182a46c2;
+  padding: 0.1rem;
+  padding-right: 0.5rem;
+  backdrop-filter: blur(100px);
+
+   .btn-like {
+    width: 28px;
+    height: 28px;
+    color: #f8bcc2;
+    font-size: 1rem;
+    border: 1px solid #3a4f77;
+    background: #182a46;
+    border-radius: 5px;
+
+  }
+
+  .btn-like {
+    width: 28px;
+    height: 28px;
+    color: #f8bcc2;
+    font-size: 1rem;
+    border: 1px solid #3a4f77;
+    background: #182a46;
+    border-radius: 5px;
+
+  }
+
+  .btn-like.est-aime {
+    border-color: #b57d86;
+    background: #253a56;
+    color: #ffd6dc;
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 220, 0.18);
+  }
+}

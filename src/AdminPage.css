@@ -1,0 +1,25 @@
+.AdminPage{
+    padding: 2rem 2rem;
+
+    .ajouter-jeu {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin: 0.5rem;
+        gap: 0.5rem;
+        .bouton{
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background-color: var(--clr-fond-accent);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--clr-texte-inverse);
+            font-weight: 700;
+            font-size: 2rem;
+            text-decoration: none;
+        }
+    }
+}

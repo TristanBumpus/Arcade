@@ -1,0 +1,78 @@
+/* ===============================
+   Composant: Entete
+   =============================== */
+.Entete {
+  width: 100%;
+  padding: 1.5rem 0 0.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  z-index: 10;
+  background: linear-gradient(135deg, rgba(17, 29, 52, 0.75), rgba(11, 19, 33, 0.75));
+  border-bottom: 1px solid var(--clr-bordure);
+
+
+  .bloc-marque h1 {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.08em;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1;
+  }
+
+  .bloc-marque .tag {
+    margin: 0;
+    color: var(--clr-fond-accent-2);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 0.85rem;
+  }
+
+  .zone-utilisateur {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, rgba(17, 29, 52, 0.95), rgba(11, 19, 33, 0.95));
+    border: 1px solid var(--clr-bordure);
+    border-radius: 4px;
+    padding: 0.4rem 0.4rem;
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 2px solid var(--clr-fond-accent-2);
+    }
+
+    .nom-utilisateur {
+      font-size: 0.86rem;
+      color: var(--clr-texte-secondaire);
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    button {
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primaire {
+      background: linear-gradient(110deg, var(--clr-fond-accent), #ff8f1f);
+      color: var(--clr-texte-inverse);
+    }
+
+    .btn-secondaire {
+      background-color: #263754;
+      color: var(--clr-texte-principal);
+    }
+  }
+}
